@@ -1,0 +1,335 @@
+* {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 102%;
+}
+
+body {
+  padding: 20px;
+  background-color: #121212;
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+
+a {
+  color: #4da6ff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #444;
+  background-color: #1e1e1e;
+  margin: 1em 0;
+}
+
+th, td {
+  border: 1px solid #444;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background-color: #2c2c2c;
+  font-weight: bold;
+}
+
+tr:nth-child(even) {
+  background-color: #252525;
+}
+
+/* Fallback for any un-refactored pages */
+[style*="color:#0070c0"], [style*="color:#0070C0"], [style*="color:rgb(0,112,192)"] { color: #66b3ff !important; }
+[style*="color:#c00000"], [style*="color:#C00000"], [style*="color:rgb(192,0,0)"] { color: #ff6666 !important; }
+[style*="color:#000000"], [style*="color:#000"], [style*="color:rgb(0,0,0)"] { color: #e0e0e0 !important; }
+[style*="color:#00b050"], [style*="color:#00B050"], [style*="color:rgb(0,176,80)"] { color: #4dff88 !important; }
+[style*="background-color:#ffffff"], [style*="background:#ffffff"], [style*="background-color:#fff"], [style*="background:#fff"] { background-color: transparent !important; }
+
+/* ==========================================================================
+   Utility Classes for Refactored Inline Styles
+   ========================================================================== */
+
+/* Color Utilities */
+.text-blue { color: #66b3ff; }
+.text-red { color: #ff6666; }
+.text-lightblue { color: #82b1ff; }
+.text-purple { color: #d783ff; }
+.text-blue-pure { color: #4da6ff; }
+.text-red-pure { color: #ff4d4d; }
+.text-green { color: #4dff88; }
+
+/* Text Alignment and Formatting */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-underline { text-decoration: underline; }
+.text-line-through { text-decoration: line-through; }
+.ws-pre { white-space: pre; }
+.border-solid { border-style: solid; }
+.w-full { width: 100%; }
+
+/* Margins */
+.mt-12 { margin-top: 12px; }
+
+/* Padding Utilities */
+.pl-05 { padding-left: 0.5em; }
+.pl-10 { padding-left: 1.0em; }
+.pl-15 { padding-left: 1.5em; }
+.pl-20 { padding-left: 2.0em; }
+.pl-25 { padding-left: 2.5em; }
+.pl-30 { padding-left: 3.0em; }
+.pl-35 { padding-left: 3.5em; }
+.pl-40 { padding-left: 4.0em; }
+.pl-50 { padding-left: 5.0em; }
+.pl-55 { padding-left: 5.5em; }
+.pl-75 { padding-left: 7.5em; }
+.pl-110 { padding-left: 11.0em; }
+.pl-125 { padding-left: 12.5em; }
+
+/* Combinations */
+.underline-red { text-decoration: underline; color: #ff4d4d; }
+
+/* ==========================================================================
+   Notes Side Drawer (Used on Grammar Pages)
+   ========================================================================== */
+
+/* Slide-out Notes Drawer */
+.note-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 40%;
+  height: 100%;
+  background-color: rgba(30, 32, 36, 0.95);
+  backdrop-filter: blur(10px);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.5);
+  z-index: 1001; /* Above standard floating action buttons */
+  flex-direction: column;
+  transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.note-modal.active {
+  display: flex;
+  right: 0;
+}
+
+.note-header {
+  background-color: rgba(44, 46, 51, 0.5);
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.note-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+.close-note {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  color: #a0a0a0;
+  cursor: pointer;
+  font-size: 20px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.close-note:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+.note-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.note-textarea {
+  width: 100%;
+  flex: 1;
+  background-color: rgba(18, 18, 18, 0.6);
+  color: #e0e0e0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 15px;
+  box-sizing: border-box;
+  resize: none;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.note-textarea:focus {
+  outline: none;
+  border-color: #4da6ff;
+  box-shadow: 0 0 0 2px rgba(77, 166, 255, 0.2);
+}
+
+.note-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.3s;
+}
+
+.note-status.saved {
+  color: #4dff88;
+}
+
+.note-footer {
+  padding: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.save-note {
+  background: linear-gradient(135deg, #4da6ff, #0070c0);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.save-note:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.save-note:active {
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   Vertical Floating Action Buttons (FAB) & Stacks
+   ========================================================================== */
+
+.fab-container {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 1000;
+}
+
+/* Base FAB button styling with improved background color contrast */
+.fab-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  background: rgba(72, 79, 99, 0.95);
+  backdrop-filter: blur(8px);
+  color: #4da6ff;
+  font-size: 25px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.fab-btn:hover {
+  transform: scale(1.1) translateY(-2px);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+.fab-btn:active {
+  transform: scale(0.95);
+}
+
+/* Primary highlighted FAB trigger button */
+.fab-btn-primary {
+  background: linear-gradient(135deg, #4da6ff, #0070c0);
+  border: none;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(77, 166, 255, 0.4);
+}
+
+.fab-btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(77, 166, 255, 0.6);
+}
+
+/* Danger action FAB */
+.fab-btn-danger {
+  color: #ff6666;
+  border: 1.5px solid rgba(255, 102, 102, 0.35);
+}
+
+.fab-btn-danger:hover {
+  background: rgba(255, 102, 102, 0.15);
+  color: #ff6666;
+  border-color: #ff6666;
+  box-shadow: 0 6px 18px rgba(255, 102, 102, 0.3);
+}
+
+/* Disabled FAB state */
+.fab-btn.disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  pointer-events: none;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #606060;
+}
+
+/* Sub-menu container for both home and pages */
+.fab-menu-options {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.fab-menu-options.active {
+  display: flex;
+}
+
+/* Animation for menu appearing */
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

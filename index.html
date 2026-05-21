@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>English Grammar</title>
+    <style>
+      :root {
+        --bg-color: #0f0f0f;
+        --card-bg: #1e2024;
+        --text-color: #ffffff;
+        --text-muted: #a0a0a0;
+        --border-color: #2c2e33;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        padding: 16px 20px;
+        background-color: var(--bg-color);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+      .header h1 {
+        margin: 0 auto;
+        font-size: 20px;
+        font-weight: 600;
+      }
+      .list-container {
+        padding: 10px 15px;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .list-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: var(--card-bg);
+        margin-bottom: 10px;
+        padding: 18px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--text-color);
+        transition: background-color 0.2s;
+      }
+      .list-item:hover {
+        background-color: #2a2c31;
+      }
+      .item-left {
+        display: flex;
+        align-items: flex-start;
+        flex: 1;
+      }
+      .number {
+        font-weight: bold;
+        font-size: 16px;
+        width: 35px; /* Fixed width to align titles */
+        flex-shrink: 0;
+      }
+      .title {
+        font-size: 16px;
+        line-height: 1.4;
+        padding-right: 15px;
+      }
+      .chevron {
+        color: var(--text-color);
+        border: 1px solid var(--text-color);
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        flex-shrink: 0;
+        opacity: 0.8;
+      }
+    </style>
+    <script src="script.js" defer></script>
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+  </head>
+  <body>
+    <div class="header"><h1>English Grammar</h1></div>
+    <div class="list-container">
+      <a href="./1.html" class="list-item">
+        <div class="item-left">
+          <span class="number">1</span
+          ><span class="title">Cấu trúc chung của một câu</span>
+        </div>
+      </a>
+      <a href="./2.html" class="list-item">
+        <div class="item-left">
+          <span class="number">2</span
+          ><span class="title">Noun phrase (ngữ danh từ)</span>
+        </div>
+      </a>
+      <a href="./3.html" class="list-item">
+        <div class="item-left">
+          <span class="number">3</span
+          ><span class="title">Verb phrase (ngữ động từ)</span>
+        </div>
+      </a>
+      <a href="./4.html" class="list-item">
+        <div class="item-left">
+          <span class="number">4</span
+          ><span class="title">Sự hòa hợp giữa chủ ngữ và động từ</span>
+        </div>
+      </a>
+      <a href="./5.html" class="list-item">
+        <div class="item-left">
+          <span class="number">5</span><span class="title">Đại từ</span>
+        </div>
+      </a>
+      <a href="./6.html" class="list-item">
+        <div class="item-left">
+          <span class="number">6</span
+          ><span class="title"
+            >Tân ngữ (complement / object) và các vấn đề liên quan</span
+          >
+        </div>
+      </a>
+      <a href="./7.html" class="list-item">
+        <div class="item-left">
+          <span class="number">7</span
+          ><span class="title"
+            >Một số động từ đặc biệt (need, dare, to be, get)</span
+          >
+        </div>
+      </a>
+      <a href="./8.html" class="list-item">
+        <div class="item-left">
+          <span class="number">8</span><span class="title">Câu hỏi</span>
+        </div>
+      </a>
+      <a href="./9.html" class="list-item">
+        <div class="item-left">
+          <span class="number">9</span
+          ><span class="title">Lối nói phụ họa</span>
+        </div>
+      </a>
+      <a href="./10.html" class="list-item">
+        <div class="item-left">
+          <span class="number">10</span
+          ><span class="title">Câu phủ định (negation)</span>
+        </div>
+      </a>
+      <a href="./11.html" class="list-item">
+        <div class="item-left">
+          <span class="number">11</span><span class="title">Câu mệnh lệnh</span>
+        </div>
+      </a>
+      <a href="./12.html" class="list-item">
+        <div class="item-left">
+          <span class="number">12</span
+          ><span class="title">Các trợ động từ (Modal Auxiliaries)</span>
+        </div>
+      </a>
+      <a href="./13.html" class="list-item">
+        <div class="item-left">
+          <span class="number">13</span><span class="title">Câu điều kiện</span>
+        </div>
+      </a>
+      <a href="./14.html" class="list-item">
+        <div class="item-left">
+          <span class="number">14</span
+          ><span class="title"
+            >Cách dùng một số trợ động từ hình thái ở thời hiện tại</span
+          >
+        </div>
+      </a>
+      <a href="./15.html" class="list-item">
+        <div class="item-left">
+          <span class="number">15</span
+          ><span class="title"
+            >Dùng trợ động từ để diễn đạt tình huống quá khứ (modal +
+            perfective)</span
+          >
+        </div>
+      </a>
+      <a href="./16.html" class="list-item">
+        <div class="item-left">
+          <span class="number">16</span
+          ><span class="title"
+            >Cách dùng should trong một số trường hợp cụ thể khác</span
+          >
+        </div>
+      </a>
+      <a href="./17.html" class="list-item">
+        <div class="item-left">
+          <span class="number">17</span
+          ><span class="title">Tính từ và phó từ</span>
+        </div>
+      </a>
+      <a href="./18.html" class="list-item">
+        <div class="item-left">
+          <span class="number">18</span
+          ><span class="title">Liên từ (linking verb)</span>
+        </div>
+      </a>
+      <a href="./19.html" class="list-item">
+        <div class="item-left">
+          <span class="number">19</span
+          ><span class="title">Các dạng so sánh của tính từ và phó từ</span>
+        </div>
+      </a>
+      <a href="./20.html" class="list-item">
+        <div class="item-left">
+          <span class="number">20</span
+          ><span class="title">Danh từ dùng làm tính từ</span>
+        </div>
+      </a>
+      <a href="./21.html" class="list-item">
+        <div class="item-left">
+          <span class="number">21</span
+          ><span class="title">Cách dùng Enough</span>
+        </div>
+      </a>
+      <a href="./22.html" class="list-item">
+        <div class="item-left">
+          <span class="number">22</span
+          ><span class="title"
+            >Much, many, a lot of và lots of – trong một số trường hợp
+            khác</span
+          >
+        </div>
+      </a>
+      <a href="./23.html" class="list-item">
+        <div class="item-left">
+          <span class="number">23</span
+          ><span class="title">Các cụm từ nối mang tính quan hệ nhân quả</span>
+        </div>
+      </a>
+      <a href="./24.html" class="list-item">
+        <div class="item-left">
+          <span class="number">24</span
+          ><span class="title">Câu bị động (passive voice)</span>
+        </div>
+      </a>
+      <a href="./25.html" class="list-item">
+        <div class="item-left">
+          <span class="number">25</span
+          ><span class="title">Một số cấu trúc cầu khiến (causative)</span>
+        </div>
+      </a>
+      <a href="./26.html" class="list-item">
+        <div class="item-left">
+          <span class="number">26</span
+          ><span class="title">Câu phức hợp và đại từ quan hệ</span>
+        </div>
+      </a>
+      <a href="./27.html" class="list-item">
+        <div class="item-left">
+          <span class="number">27</span
+          ><span class="title">Cách sử dụng một số cấu trúc P1</span>
+        </div>
+      </a>
+      <a href="./28.html" class="list-item">
+        <div class="item-left">
+          <span class="number">28</span
+          ><span class="title">Cách sử dụng một số cấu trúc P2</span>
+        </div>
+      </a>
+      <a href="./29.html" class="list-item">
+        <div class="item-left">
+          <span class="number">29</span
+          ><span class="title">Những cách sử dụng khác của that</span>
+        </div>
+      </a>
+      <a href="./30.html" class="list-item">
+        <div class="item-left">
+          <span class="number">30</span
+          ><span class="title">Câu giả định (subjunctive)</span>
+        </div>
+      </a>
+      <a href="./31.html" class="list-item">
+        <div class="item-left">
+          <span class="number">31</span
+          ><span class="title">Lối nói bao hàm (inclusive)</span>
+        </div>
+      </a>
+      <a href="./32.html" class="list-item">
+        <div class="item-left">
+          <span class="number">32</span
+          ><span class="title">Dùng to know, to know how</span>
+        </div>
+      </a>
+      <a href="./33.html" class="list-item">
+        <div class="item-left">
+          <span class="number">33</span
+          ><span class="title">Mệnh đề thể hiện sự nhượng bộ</span>
+        </div>
+      </a>
+      <a href="./34.html" class="list-item">
+        <div class="item-left">
+          <span class="number">34</span
+          ><span class="title">Những động từ dễ gây nhầm lẫn</span>
+        </div>
+      </a>
+      <a href="./35.html" class="list-item">
+        <div class="item-left">
+          <span class="number">35</span
+          ><span class="title">Một số các động từ đặc biệt khác</span>
+        </div>
+      </a>
+      <a href="./36.html" class="list-item">
+        <div class="item-left">
+          <span class="number">36</span
+          ><span class="title">Sự phù hợp về thời giữa hai vế của một câu</span>
+        </div>
+      </a>
+      <a href="./37.html" class="list-item">
+        <div class="item-left">
+          <span class="number">37</span
+          ><span class="title">Cách sử dụng to say, to tell</span>
+        </div>
+      </a>
+      <a href="./38.html" class="list-item">
+        <div class="item-left">
+          <span class="number">38</span><span class="title">One và You</span>
+        </div>
+      </a>
+      <a href="./39.html" class="list-item">
+        <div class="item-left">
+          <span class="number">39</span
+          ><span class="title"
+            >Đi trước đại từ phải có một danh từ tương ứng với nó</span
+          >
+        </div>
+      </a>
+      <a href="./40.html" class="list-item">
+        <div class="item-left">
+          <span class="number">40</span
+          ><span class="title">Sử dụng V-ing, to + verb để mở đầu một câu</span>
+        </div>
+      </a>
+      <a href="./41.html" class="list-item">
+        <div class="item-left">
+          <span class="number">41</span
+          ><span class="title">Động từ (V-ing, V-ed) dùng làm tính từ</span>
+        </div>
+      </a>
+      <a href="./42.html" class="list-item">
+        <div class="item-left">
+          <span class="number">42</span
+          ><span class="title">Thông tin thừa (redundancy)</span>
+        </div>
+      </a>
+      <a href="./43.html" class="list-item">
+        <div class="item-left">
+          <span class="number">43</span
+          ><span class="title">Cấu trúc song song trong câu</span>
+        </div>
+      </a>
+      <a href="./44.html" class="list-item">
+        <div class="item-left">
+          <span class="number">44</span
+          ><span class="title"
+            >Chuyển đổi vị trí tân ngữ trực tiếp và gián tiếp</span
+          >
+        </div>
+      </a>
+      <a href="./45.html" class="list-item">
+        <div class="item-left">
+          <span class="number">45</span
+          ><span class="title">Câu trực tiếp và câu gián tiếp</span>
+        </div>
+      </a>
+      <a href="./46.html" class="list-item">
+        <div class="item-left">
+          <span class="number">46</span
+          ><span class="title"
+            >Khi phó từ đứng đầu câu để nhấn mạnh, phải đảo cấu trúc câu</span
+          >
+        </div>
+      </a>
+      <a href="./47.html" class="list-item">
+        <div class="item-left">
+          <span class="number">47</span
+          ><span class="title">Cách sử dụng giới từ</span>
+        </div>
+      </a>
+      <a href="./48.html" class="list-item">
+        <div class="item-left">
+          <span class="number">48</span
+          ><span class="title">Một số ngữ động từ thường gặp</span>
+        </div>
+      </a>
+      <a href="./49.html" class="list-item">
+        <div class="item-left">
+          <span class="number">49</span
+          ><span class="title">Cách làm bài trắc nghiệm ngữ pháp</span>
+        </div>
+      </a>
+      <a href="./50.html" class="list-item">
+        <div class="item-left">
+          <span class="number">50</span
+          ><span class="title">Bảng các động từ bất quy tắc</span>
+        </div>
+      </a>
+    </div>
+  </body>
+</html>
