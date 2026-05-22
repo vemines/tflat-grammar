@@ -8,10 +8,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Global Keyboard Navigation
   document.addEventListener("keydown", (e) => {
-    if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") return;
     if (e.key === "Escape") {
+      const activeModal = document.querySelector(".note-modal.active");
+      if (activeModal) {
+        const closeBtn = activeModal.querySelector(".close-note");
+        if (closeBtn) {
+          closeBtn.click();
+          return;
+        }
+      }
       if (!isIndex) window.location.href = "index.html";
-    } else if (e.key === "ArrowRight" && currentPageNum) {
+      return;
+    }
+
+    if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") return;
+
+    if (e.key === "ArrowRight" && currentPageNum) {
       if (currentPageNum < 50)
         window.location.href = `${currentPageNum + 1}.html`;
     } else if (e.key === "ArrowLeft" && currentPageNum) {
@@ -183,31 +195,20 @@ document.addEventListener("DOMContentLoaded", () => {
     fabContainer.className = "fab-container";
     fabContainer.id = "pageFabContainer";
 
-    const backHref = currentPageNum > 1 ? `./${currentPageNum - 1}.html` : "#";
-    const nextHref = currentPageNum < 50 ? `./${currentPageNum + 1}.html` : "#";
-
     fabContainer.innerHTML = `
       <div class="fab-menu-options" id="pageFabMenu">
-        ${
-          currentPageNum === 1
-            ? ""
-            : `<a class="fab-btn" id="pageBackBtn" href="${backHref}" title="Back (Left Arrow)">
+        ${currentPageNum > 1 ? `<button class="fab-btn ${currentPageNum === 1 ? "disabled" : ""}" id="pageBackBtn" title="Back (Left Arrow)" ${currentPageNum === 1 ? "disabled" : ""}>
           <ion-icon name="arrow-back-outline"></ion-icon>
-        </a>`
-        }
-        ${
-          currentPageNum === 50
-            ? ""
-            : `<a class="fab-btn" id="pageNextBtn" href="${nextHref}" title="Next (Right Arrow)">
+        </button>` : ""}
+        ${currentPageNum < 50 ? `<button class="fab-btn ${currentPageNum === 50 ? "disabled" : ""}" id="pageNextBtn" title="Next (Right Arrow)" ${currentPageNum === 50 ? "disabled" : ""}>
           <ion-icon name="arrow-forward-outline"></ion-icon>
-        </a>`
-        }
+        </button>` : ""}
         <button class="fab-btn" id="pageNoteBtn" title="Notes (Ctrl+M)">
           <ion-icon name="document-text-outline"></ion-icon>
         </button>
-        <a class="fab-btn" id="pageHomeBtn" href="index.html" title="Home (Esc)">
+        <button class="fab-btn" id="pageHomeBtn" title="Home (Esc)">
           <ion-icon name="home-outline"></ion-icon>
-        </a>
+        </button>
       </div>
       <button class="fab-btn fab-btn-primary" id="pageMainFab" title="Controls">
         <ion-icon name="add-outline"></ion-icon>
@@ -242,6 +243,27 @@ document.addEventListener("DOMContentLoaded", () => {
     const pageMainFab = document.getElementById("pageMainFab");
     const pageFabMenu = document.getElementById("pageFabMenu");
     const pageNoteBtn = document.getElementById("pageNoteBtn");
+    const pageBackBtn = document.getElementById("pageBackBtn");
+    const pageNextBtn = document.getElementById("pageNextBtn");
+    const pageHomeBtn = document.getElementById("pageHomeBtn");
+
+    if (pageBackBtn && currentPageNum > 1) {
+      pageBackBtn.addEventListener("click", () => {
+        window.location.href = `${currentPageNum - 1}.html`;
+      });
+    }
+
+    if (pageNextBtn && currentPageNum < 50) {
+      pageNextBtn.addEventListener("click", () => {
+        window.location.href = `${currentPageNum + 1}.html`;
+      });
+    }
+
+    if (pageHomeBtn) {
+      pageHomeBtn.addEventListener("click", () => {
+        window.location.href = "index.html";
+      });
+    }
 
     // Load and apply persistent FAB active state
     const isFabActive =
